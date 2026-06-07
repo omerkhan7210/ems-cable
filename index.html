@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexGen EMS — Cable Assembly & Electronics Manufacturing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a0f1e;
+    --navy2: #111827;
+    --accent: #e8c547;
+    --accent2: #f0d96e;
+    --steel: #8b9ab3;
+    --light: #f4f6fa;
+    --white: #ffffff;
+    --border: rgba(255,255,255,0.08);
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--navy); color: var(--white); font-family: var(--font-body); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(10,15,30,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--font-display); font-size: 22px; font-weight: 800;
+    letter-spacing: 0.05em; text-transform: uppercase; color: var(--white);
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--steel); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--accent); color: var(--navy); font-family: var(--font-body);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; border: none; padding: 10px 22px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent2); }
+
+  /* HERO */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1800&q=80');
+    background-size: cover; background-position: center;
+    filter: brightness(0.25) saturate(0.6);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, rgba(10,15,30,0.95) 45%, rgba(10,15,30,0.4) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 780px; padding: 0 60px; padding-top: 100px;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,197,71,0.12); border: 1px solid rgba(232,197,71,0.3);
+    color: var(--accent); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 14px; margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(56px, 7vw, 96px);
+    font-weight: 800; line-height: 0.95; letter-spacing: -0.01em;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--accent);
+    display: block;
+  }
+  .hero-desc {
+    font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.65);
+    line-height: 1.7; max-width: 520px; margin-bottom: 44px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--navy);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 14px 32px;
+    border: none; cursor: pointer; text-decoration: none;
+    display: inline-block; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.25); color: var(--white);
+    font-size: 13px; font-weight: 400; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 14px 32px;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+  .hero-stats {
+    position: absolute; bottom: 60px; right: 60px; z-index: 2;
+    display: flex; gap: 2px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    padding: 20px 28px; text-align: center;
+  }
+  .stat-num {
+    font-family: var(--font-display); font-size: 36px; font-weight: 800;
+    color: var(--accent); line-height: 1; display: block; margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px; color: var(--steel); letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION WRAPPER */
+  section { padding: 100px 60px; }
+  .section-tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before { content: '—'; color: rgba(232,197,71,0.4); }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(36px, 4vw, 60px);
+    font-weight: 800; text-transform: uppercase; line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: normal; color: var(--accent); }
+
+  /* ABOUT */
+  .about { background: var(--navy2); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    filter: grayscale(30%);
+  }
+  .about-img-accent {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 140px; height: 140px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; padding: 16px;
+  }
+  .about-img-accent strong {
+    font-family: var(--font-display); font-size: 42px; font-weight: 800;
+    color: var(--navy); line-height: 1;
+  }
+  .about-img-accent span {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--navy); font-weight: 500; margin-top: 4px;
+  }
+  .about-body { padding-top: 20px; }
+  .about-text {
+    font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.65);
+    line-height: 1.8; margin: 24px 0 40px;
+  }
+  .about-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .about-list li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: rgba(255,255,255,0.8);
+  }
+  .about-list li::before {
+    content: ''; width: 20px; height: 2px;
+    background: var(--accent); flex-shrink: 0;
+  }
+
+  /* SERVICES */
+  .services { background: var(--navy); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .service-card {
+    position: relative; overflow: hidden;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    padding: 40px 36px;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover {
+    border-color: rgba(232,197,71,0.3);
+    background: rgba(232,197,71,0.04);
+  }
+  .service-card:hover .service-num { color: var(--accent); }
+  .service-num {
+    font-family: var(--font-display); font-size: 52px; font-weight: 800;
+    color: rgba(255,255,255,0.06); line-height: 1;
+    margin-bottom: 20px; display: block;
+    transition: color 0.3s;
+  }
+  .service-img {
+    width: 100%; height: 200px; object-fit: cover;
+    margin-bottom: 24px; filter: grayscale(50%) brightness(0.7);
+    transition: filter 0.3s;
+  }
+  .service-card:hover .service-img { filter: grayscale(20%) brightness(0.85); }
+  .service-name {
+    font-family: var(--font-display); font-size: 24px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 14px; font-weight: 300; color: var(--steel); line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.5);
+    padding: 4px 10px;
+  }
+
+  /* HOW IT WORKS */
+  .process { background: #060a14; }
+  .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 60px; }
+  .process-step {
+    padding: 36px 28px; border-top: 2px solid var(--border); position: relative;
+    transition: border-color 0.3s;
+  }
+  .process-step:hover { border-top-color: var(--accent); }
+  .step-num {
+    font-family: var(--font-display); font-size: 13px; font-weight: 600;
+    color: var(--accent); letter-spacing: 0.1em; margin-bottom: 16px; display: block;
+  }
+  .step-title {
+    font-family: var(--font-display); font-size: 20px; font-weight: 700;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .step-desc { font-size: 13px; color: var(--steel); line-height: 1.6; font-weight: 300; }
+  .step-arrow {
+    position: absolute; top: -14px; right: -10px;
+    font-size: 18px; color: var(--accent); z-index: 1;
+    display: none;
+  }
+  .process-step:not(:last-child) .step-arrow { display: block; }
+
+  /* INDUSTRIES */
+  .industries { background: var(--navy2); }
+  .industries-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 60px; }
+  .industry-card {
+    position: relative; overflow: hidden; aspect-ratio: 3/4;
+  }
+  .industry-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: grayscale(60%) brightness(0.5);
+    transition: filter 0.4s, transform 0.4s;
+  }
+  .industry-card:hover img {
+    filter: grayscale(20%) brightness(0.6);
+    transform: scale(1.04);
+  }
+  .industry-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 28px 24px;
+    background: linear-gradient(to top, rgba(10,15,30,0.95), transparent);
+  }
+  .industry-name {
+    font-family: var(--font-display); font-size: 20px; font-weight: 700;
+    text-transform: uppercase; display: block; margin-bottom: 4px;
+  }
+  .industry-sub { font-size: 12px; color: var(--steel); letter-spacing: 0.06em; }
+
+  /* WHY US */
+  .whyus { background: var(--navy); }
+  .whyus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px; }
+  .whyus-img { position: relative; }
+  .whyus-img img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(30%);
+  }
+  .whyus-img::after {
+    content: '';
+    position: absolute; top: 20px; left: 20px; right: -20px; bottom: -20px;
+    border: 1px solid rgba(232,197,71,0.2); z-index: -1;
+  }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .feature {
+    padding: 24px; border: 1px solid var(--border); background: rgba(255,255,255,0.02);
+    transition: border-color 0.2s;
+  }
+  .feature:hover { border-color: rgba(232,197,71,0.25); }
+  .feature-icon {
+    font-size: 28px; margin-bottom: 12px; display: block;
+  }
+  .feature-title {
+    font-family: var(--font-display); font-size: 16px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px;
+  }
+  .feature-desc { font-size: 13px; color: var(--steel); line-height: 1.6; font-weight: 300; }
+
+  /* CONTACT */
+  .contact { background: #060a14; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; }
+  .contact-info { }
+  .contact-text {
+    font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.6);
+    line-height: 1.8; margin: 20px 0 40px;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 16px; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px; border: 1px solid var(--border);
+  }
+  .contact-item-icon {
+    width: 36px; height: 36px; background: rgba(232,197,71,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0; color: var(--accent);
+  }
+  .contact-item-label {
+    font-size: 10px; color: var(--steel); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 2px; display: block;
+  }
+  .contact-item-value { font-size: 14px; color: var(--white); font-weight: 400; }
+
+  .contact-form { }
+  form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--steel); font-weight: 500;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white); font-family: var(--font-body); font-size: 14px; font-weight: 300;
+    padding: 12px 16px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: rgba(232,197,71,0.5); }
+  .form-group select option { background: var(--navy2); color: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+  .form-submit {
+    background: var(--accent); color: var(--navy); border: none;
+    font-family: var(--font-body); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 15px 40px; cursor: pointer; align-self: flex-start;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .form-submit:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: #030508; border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-left { }
+  .footer-logo {
+    font-family: var(--font-display); font-size: 18px; font-weight: 800;
+    letter-spacing: 0.05em; text-transform: uppercase; color: var(--white);
+    margin-bottom: 6px; display: block;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy { font-size: 12px; color: var(--steel); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a {
+    font-size: 12px; color: var(--steel); text-decoration: none;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero-content { padding: 0 24px; padding-top: 90px; }
+    .hero-stats { display: none; }
+    .about, .whyus-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid, .process-grid, .industries-grid, .features { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 24px; align-items: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .process-grid, .industries-grid, .features { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Nex<span>Gen</span> EMS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Electronics Manufacturing Solutions</div>
+    <h1>
+      Precision Built.
+      <em>Production Ready.</em>
+    </h1>
+    <p class="hero-desc">
+      From cable assemblies to PCB manufacturing and custom test systems — we deliver end-to-end EMS solutions engineered for reliability, speed, and scale.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request a Quote</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Quality<br>Tested</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Core<br>Services</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">Fast</span>
+      <span class="stat-label">Lead<br>Times</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-wrap">
+    <img class="about-img"
+      src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80"
+      alt="Electronics manufacturing technician at work">
+    <div class="about-img-accent">
+      <strong>EMS</strong>
+      <span>Solution Provider</span>
+    </div>
+  </div>
+  <div class="about-body">
+    <div class="section-tag">Who We Are</div>
+    <h2 class="section-title">Built on <em>Precision</em> & Expertise</h2>
+    <p class="about-text">
+      We are an emerging Electronics Manufacturing Services (EMS) provider specializing in custom cable assemblies, small-scale PCB assembly, and test system development. Our team brings hands-on engineering expertise to every project — from prototype through production — with a commitment to quality that scales with your business.
+    </p>
+    <p class="about-text" style="margin-top: -20px;">
+      Whether you're an OEM looking to outsource a production run or a startup needing a reliable manufacturing partner, we offer the flexibility and technical depth to get your product built right.
+    </p>
+    <ul class="about-list">
+      <li>IPC-compliant assembly processes</li>
+      <li>Prototype to production flexibility</li>
+      <li>In-house testing and quality verification</li>
+      <li>Responsive engineering support</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Our Core <em>Services</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost" style="flex-shrink:0">Discuss Your Project →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <img class="service-img"
+        src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=700&q=80"
+        alt="Custom cable assembly manufacturing">
+      <h3 class="service-name">Cable Assemblies</h3>
+      <p class="service-desc">
+        Custom cable and wire harness assemblies built to your exact specifications. We handle everything from connector crimping and overmolding to multi-conductor harnesses for industrial, telecom, and commercial applications.
+      </p>
+      <div class="service-tags">
+        <span class="tag">Custom Lengths</span>
+        <span class="tag">Multi-Conductor</span>
+        <span class="tag">RF & Coax</span>
+        <span class="tag">Harnesses</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <img class="service-img"
+        src="https://images.unsplash.com/photo-1562408590-e32931084e23?w=700&q=80"
+        alt="PCB assembly manufacturing">
+      <h3 class="service-name">PCBA Manufacturing</h3>
+      <p class="service-desc">
+        Small-scale printed circuit board assembly for prototypes and production runs. SMT and through-hole capabilities, combined with component sourcing support and full functional testing before delivery.
+      </p>
+      <div class="service-tags">
+        <span class="tag">SMT</span>
+        <span class="tag">Through-Hole</span>
+        <span class="tag">Prototyping</span>
+        <span class="tag">Low-Mid Volume</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <img class="service-img"
+        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80"
+        alt="Test systems development">
+      <h3 class="service-name">Test Systems</h3>
+      <p class="service-desc">
+        Custom automated and semi-automated test system development for electronic assemblies. We design and build functional test fixtures, continuity testers, and verification rigs tailored to your product requirements.
+      </p>
+      <div class="service-tags">
+        <span class="tag">Functional Test</span>
+        <span class="tag">Continuity</span>
+        <span class="tag">Custom Fixtures</span>
+        <span class="tag">Automated</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-tag">How It Works</div>
+  <h2 class="section-title">From Inquiry to <em>Delivery</em></h2>
+  <div class="process-grid">
+    <div class="process-step">
+      <span class="step-num">Step 01</span>
+      <h3 class="step-title">Submit Inquiry</h3>
+      <p class="step-desc">Share your requirements — drawings, BOMs, or a basic description. We'll respond within 24 hours.</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="process-step">
+      <span class="step-num">Step 02</span>
+      <h3 class="step-title">Review & Quote</h3>
+      <p class="step-desc">Our engineers review specs, ask targeted questions, and provide a detailed quote and timeline.</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="process-step">
+      <span class="step-num">Step 03</span>
+      <h3 class="step-title">Prototype</h3>
+      <p class="step-desc">First-article or prototype units are built and submitted for your approval before production commences.</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="process-step">
+      <span class="step-num">Step 04</span>
+      <h3 class="step-title">Production</h3>
+      <p class="step-desc">Full production run with ongoing QC checkpoints and real-time status updates throughout.</p>
+      <span class="step-arrow">→</span>
+    </div>
+    <div class="process-step">
+      <span class="step-num">Step 05</span>
+      <h3 class="step-title">Test & Ship</h3>
+      <p class="step-desc">Every unit passes final testing before packaging and delivery to your facility or end customer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries" id="industries">
+  <div class="section-tag">Markets Served</div>
+  <h2 class="section-title">Industries We <em>Support</em></h2>
+  <div class="industries-grid">
+    <div class="industry-card">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Industrial electronics">
+      <div class="industry-label">
+        <span class="industry-name">Industrial</span>
+        <span class="industry-sub">Automation & Controls</span>
+      </div>
+    </div>
+    <div class="industry-card">
+      <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=600&q=80" alt="Medical devices">
+      <div class="industry-label">
+        <span class="industry-name">Medical</span>
+        <span class="industry-sub">Devices & Diagnostics</span>
+      </div>
+    </div>
+    <div class="industry-card">
+      <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=80" alt="Telecommunications">
+      <div class="industry-label">
+        <span class="industry-name">Telecom</span>
+        <span class="industry-sub">Network Infrastructure</span>
+      </div>
+    </div>
+    <div class="industry-card">
+      <img src="https://images.unsplash.com/photo-1464490034615-ef5dc53baa18?w=600&q=80" alt="Defense and aerospace">
+      <div class="industry-label">
+        <span class="industry-name">Defense</span>
+        <span class="industry-sub">& Aerospace</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="whyus" id="whyus">
+  <div class="whyus-grid">
+    <div class="whyus-img">
+      <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" alt="Quality manufacturing process">
+    </div>
+    <div>
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-title">Engineering <em>Depth</em> at Every Step</h2>
+      <p style="font-size:15px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.8;margin:20px 0 36px;">
+        We combine technical precision with production agility — giving you a manufacturing partner that understands your product, not just your order.
+      </p>
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon">⚙️</span>
+          <div class="feature-title">Engineering First</div>
+          <p class="feature-desc">Every project starts with a technical review. We flag DFM issues before they become production problems.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔬</span>
+          <div class="feature-title">In-House Testing</div>
+          <p class="feature-desc">100% functional and continuity testing on all assemblies before they leave our facility.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">📦</span>
+          <div class="feature-title">Scalable Volumes</div>
+          <p class="feature-desc">From 10-unit prototypes to production runs — we scale with your demand without compromising quality.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🤝</span>
+          <div class="feature-title">Direct Communication</div>
+          <p class="feature-desc">No account managers or middlemen. You work directly with the engineers building your product.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2 class="section-title">Start Your <em>Project</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p class="contact-text">
+        Ready to discuss a project? Fill out the form and we'll get back to you within 24 hours with a preliminary response. For faster turnaround, reach us directly by email or phone.
+      </p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div>
+            <span class="contact-item-label">Email Us</span>
+            <span class="contact-item-value">info@nexgenems.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <span class="contact-item-label">Call Us</span>
+            <span class="contact-item-value">+1 (xxx) xxx-xxxx</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <span class="contact-item-label">Location</span>
+            <span class="contact-item-value">Canada</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <span class="contact-item-label">Response Time</span>
+            <span class="contact-item-value">Within 24 Business Hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <form>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@company.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+1 (xxx) xxx-xxxx">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Company Name</label>
+          <input type="text" placeholder="Your Company Inc.">
+        </div>
+        <div class="form-group">
+          <label>Service Required</label>
+          <select>
+            <option value="" disabled selected>Select a service...</option>
+            <option>Cable Assembly Manufacturing</option>
+            <option>PCBA Manufacturing</option>
+            <option>Test System Development</option>
+            <option>Multiple Services</option>
+            <option>Not Sure — Need Consultation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Project Details</label>
+          <textarea placeholder="Describe your requirements — quantities, specifications, timeline, and any relevant technical details..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Inquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <span class="footer-logo">Nex<span>Gen</span> EMS</span>
+    <p class="footer-copy">© 2025 NexGen EMS. All rights reserved.</p>
+  </div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#industries">Industries</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
