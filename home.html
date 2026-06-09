@@ -1,910 +1,464 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Howdy Lighting — Commercial LED Supplier | South Dallas, TX</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.30.0/dist/tabler-icons.min.css">
-<style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --amber: #F5A623;
-    --amber-dark: #C4841A;
-    --amber-pale: #FFF3DC;
-    --near-black: #0C1018;
-    --dark-card: #111827;
-    --dark-border: #1E2533;
-    --dark-mid: #1A2235;
-    --text-muted: #7A8094;
-    --text-bright: #F2EDE4;
-    --green-trade: #22C55E;
-    --font-display: 'Bebas Neue', sans-serif;
-    --font-body: 'Inter', sans-serif;
-  }
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-body); background: var(--near-black); color: var(--text-bright); overflow-x: hidden; }
-
-  /* ── TOPBAR ── */
-  .topbar { background: #07090F; border-bottom: 1px solid #1a1f2e; padding: 8px 3rem; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
-  .topbar-left { display: flex; gap: 1.5rem; align-items: center; }
-  .topbar-left a { color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 5px; }
-  .topbar-left a:hover { color: var(--amber); }
-  .topbar-right { color: var(--amber); font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
-  .topbar-sep { color: #2a3040; }
-
-  /* ── NAV ── */
-  nav { background: rgba(12,16,24,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid #1a2030; padding: 0 3rem; display: flex; align-items: center; justify-content: space-between; height: 68px; position: sticky; top: 0; z-index: 200; }
-  .logo { font-family: var(--font-display); font-size: 30px; letter-spacing: 3px; color: var(--amber); display: flex; align-items: center; gap: 10px; }
-  .logo-icon { width: 36px; height: 36px; background: var(--amber); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
-  .logo-icon svg { width: 22px; height: 22px; fill: var(--near-black); }
-  .logo-text span { color: #445; }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { color: #8A94A8; font-size: 13px; font-weight: 500; text-decoration: none; letter-spacing: .4px; text-transform: uppercase; padding: 4px 0; border-bottom: 2px solid transparent; transition: all .2s; }
-  .nav-links a:hover { color: var(--text-bright); border-bottom-color: var(--amber); }
-  .nav-right { display: flex; gap: 10px; align-items: center; }
-  .nav-phone { font-size: 13px; color: var(--amber); font-weight: 700; letter-spacing: .5px; margin-right: 6px; }
-  .btn-sm { padding: 9px 18px; border-radius: 5px; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; cursor: pointer; border: none; transition: all .15s; }
-  .btn-outline-sm { background: transparent; border: 1.5px solid #2a3040; color: var(--text-bright); }
-  .btn-outline-sm:hover { border-color: var(--amber); color: var(--amber); }
-  .btn-amber-sm { background: var(--amber); color: var(--near-black); }
-  .btn-amber-sm:hover { background: #FFB830; }
-
-  /* ── HERO ── */
-  .hero { position: relative; min-height: 680px; display: flex; align-items: center; overflow: hidden; }
-  .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1800&q=80') center/cover no-repeat; }
-  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(10,14,22,0.97) 42%, rgba(10,14,22,0.7) 65%, rgba(10,14,22,0.25) 100%); }
-  .hero-beam { position: absolute; top: -80px; right: -40px; width: 680px; height: 780px; pointer-events: none; opacity: .12; background: conic-gradient(from 200deg at 80% 0%, transparent 0deg, #F5A623 8deg, transparent 16deg); }
-  .hero-content { position: relative; z-index: 2; padding: 0 3rem; max-width: 640px; }
-  .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: var(--amber); margin-bottom: 1.3rem; }
-  .eyebrow::before { content: ''; width: 30px; height: 2px; background: var(--amber); }
-  .hero h1 { font-family: var(--font-display); font-size: 90px; line-height: .9; letter-spacing: 2px; color: #fff; margin-bottom: 1.4rem; }
-  .hero h1 em { color: var(--amber); font-style: normal; display: block; }
-  .hero-desc { font-size: 16px; line-height: 1.75; color: #9AA3B5; max-width: 460px; margin-bottom: 2rem; }
-  .hero-ctas { display: flex; gap: 12px; align-items: center; margin-bottom: 2.5rem; flex-wrap: wrap; }
-  .btn-primary { background: var(--amber); color: #0C1018; padding: 14px 30px; border-radius: 5px; font-size: 13px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; cursor: pointer; border: none; transition: all .15s; }
-  .btn-primary:hover { background: #FFB830; transform: translateY(-1px); }
-  .btn-ghost { background: transparent; color: var(--text-bright); padding: 13px 26px; border-radius: 5px; font-size: 13px; font-weight: 600; letter-spacing: .5px; cursor: pointer; border: 1.5px solid #2a3545; transition: all .15s; }
-  .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
-  .hero-badges { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .hero-badge { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #6A7485; }
-  .hero-badge i { color: var(--green-trade); font-size: 15px; }
-  /* hero side photo stack */
-  .hero-photo-stack { position: absolute; right: 3rem; bottom: 3rem; z-index: 3; display: flex; gap: 10px; align-items: flex-end; }
-  .hero-photo-card { border-radius: 10px; overflow: hidden; border: 2px solid #1E2533; }
-  .hero-photo-card img { display: block; width: 160px; height: 200px; object-fit: cover; }
-  .hero-photo-card.tall img { height: 240px; }
-
-  /* ── TRUST BAR ── */
-  .trust-bar { background: #08111C; border-top: 1px solid #0F1E2E; border-bottom: 1px solid #0F1E2E; }
-  .trust-inner { display: grid; grid-template-columns: repeat(5, 1fr); }
-  .trust-item { display: flex; align-items: center; gap: 12px; padding: 1.3rem 1.5rem; border-right: 1px solid #0F1E2E; }
-  .trust-item:last-child { border-right: none; }
-  .trust-icon { width: 40px; height: 40px; border-radius: 8px; background: #0C1A28; display: flex; align-items: center; justify-content: center; color: var(--amber); font-size: 19px; flex-shrink: 0; border: 1px solid #122030; }
-  .trust-label { font-size: 10px; color: #4A5568; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
-  .trust-val { font-size: 13px; font-weight: 700; color: var(--text-bright); line-height: 1.2; }
-
-  /* ── SECTION HEADER ── */
-  .section { padding: 5rem 3rem; }
-  .sec-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: .7rem; }
-  .sec-title { font-family: var(--font-display); font-size: 48px; letter-spacing: 1px; color: #fff; line-height: 1; margin-bottom: .6rem; }
-  .sec-sub { font-size: 15px; color: var(--text-muted); max-width: 520px; line-height: 1.7; }
-
-  /* ── PRODUCT CATALOG ── */
-  .catalog-section { background: #080D15; padding: 5rem 3rem; }
-  .catalog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 2.5rem; }
-  .cat-card { background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 10px; overflow: hidden; cursor: pointer; transition: border-color .2s, transform .2s; }
-  .cat-card:hover { border-color: var(--amber); transform: translateY(-3px); }
-  .cat-card-img { width: 100%; height: 160px; object-fit: cover; display: block; }
-  .cat-card-body { padding: 1.1rem; }
-  .cat-card-body h3 { font-size: 14px; font-weight: 700; color: var(--text-bright); margin-bottom: .3rem; }
-  .cat-card-body p { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: .7rem; }
-  .cat-card-link { font-size: 11px; color: var(--amber); font-weight: 700; letter-spacing: .5px; text-transform: uppercase; display: flex; align-items: center; gap: 4px; }
-  .cat-card-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; margin-bottom: .5rem; }
-  .badge-outdoor { background: #0D2A1A; color: #4ADE80; border: 1px solid #1A4A2A; }
-  .badge-indoor { background: #0D1A2A; color: #60A5FA; border: 1px solid #1A2A4A; }
-  .badge-specialty { background: #2A1A0D; color: #FB923C; border: 1px solid #4A2A1A; }
-
-  /* ── WHY HOWDY ── */
-  .why-section { background: #070C14; padding: 5rem 3rem; }
-  .why-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
-  .why-img-stack { position: relative; }
-  .why-img-main { width: 100%; height: 480px; object-fit: cover; border-radius: 12px; display: block; border: 2px solid var(--dark-border); }
-  .why-img-inset { position: absolute; bottom: -24px; right: -24px; width: 220px; height: 180px; object-fit: cover; border-radius: 10px; border: 3px solid var(--near-black); box-shadow: 0 0 0 1px var(--dark-border); }
-  .why-stat-card { position: absolute; top: 24px; left: -24px; background: var(--amber); border-radius: 10px; padding: 16px 20px; min-width: 140px; }
-  .why-stat-num { font-family: var(--font-display); font-size: 42px; color: var(--near-black); line-height: 1; }
-  .why-stat-label { font-size: 11px; font-weight: 700; color: rgba(12,16,24,.6); letter-spacing: .5px; text-transform: uppercase; margin-top: 2px; }
-  .why-right h2 { font-family: var(--font-display); font-size: 52px; line-height: 1; color: #fff; letter-spacing: 1px; margin-bottom: 1rem; }
-  .why-right h2 span { color: var(--amber); }
-  .why-right > p { font-size: 15px; line-height: 1.8; color: var(--text-muted); margin-bottom: 2rem; }
-  .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 2rem; }
-  .feat { background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 8px; padding: 1rem 1.1rem; }
-  .feat-icon { font-size: 20px; color: var(--amber); margin-bottom: .5rem; }
-  .feat h4 { font-size: 13px; font-weight: 700; color: var(--text-bright); margin-bottom: .2rem; }
-  .feat p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
-  .why-cta-row { display: flex; gap: 12px; align-items: center; }
-
-  /* ── SOCIAL PROOF / NUMBERS ── */
-  .numbers-bar { background: var(--amber); padding: 3rem; }
-  .numbers-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-  .num-item { text-align: center; }
-  .num-val { font-family: var(--font-display); font-size: 56px; color: var(--near-black); line-height: 1; }
-  .num-label { font-size: 13px; font-weight: 700; color: rgba(12,16,24,.55); margin-top: 4px; letter-spacing: .5px; }
-
-  /* ── DELIVERY ── */
-  .delivery-section { background: #080D15; padding: 5rem 3rem; }
-  .delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 2.5rem; }
-  .del-card { background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 10px; overflow: hidden; }
-  .del-card-img { width: 100%; height: 200px; object-fit: cover; display: block; }
-  .del-card-body { padding: 1.4rem; }
-  .del-icon-wrap { width: 44px; height: 44px; background: var(--near-black); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--amber); font-size: 22px; margin-bottom: 1rem; border: 1px solid var(--dark-border); }
-  .del-card-body h3 { font-size: 16px; font-weight: 700; color: var(--text-bright); margin-bottom: .5rem; }
-  .del-card-body p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
-  .del-tag { display: inline-flex; align-items: center; gap: 5px; background: #0A1F10; color: var(--green-trade); border: 1px solid #1A3A20; border-radius: 4px; font-size: 11px; font-weight: 700; padding: 4px 10px; margin-top: 1rem; }
-
-  /* ── TRADE PRICING ── */
-  .trade-section { background: #070C14; padding: 5rem 3rem; }
-  .trade-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .trade-left h2 { font-family: var(--font-display); font-size: 50px; color: #fff; line-height: 1; letter-spacing: 1px; margin-bottom: 1rem; }
-  .trade-left h2 span { color: var(--amber); }
-  .trade-left p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
-  .trade-steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 1.5rem; }
-  .trade-step { display: flex; align-items: flex-start; gap: 12px; }
-  .trade-step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--amber); color: var(--near-black); font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-  .trade-step-text h4 { font-size: 13px; font-weight: 700; color: var(--text-bright); margin-bottom: 2px; }
-  .trade-step-text p { font-size: 12px; color: var(--text-muted); }
-  .tiers { display: flex; flex-direction: column; gap: 14px; }
-  .tier-card { background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 10px; padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; transition: border-color .2s; }
-  .tier-card.featured { border-color: var(--amber); }
-  .tier-card:hover { border-color: var(--amber); }
-  .tier-icon { width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-  .tier-icon.contractor { background: #0F1E10; color: var(--green-trade); border: 1px solid #1A3A20; }
-  .tier-icon.distributor { background: #1A1000; color: var(--amber); border: 1px solid #3A2A00; }
-  .tier-info h4 { font-size: 15px; font-weight: 700; color: var(--text-bright); margin-bottom: 3px; }
-  .tier-info p { font-size: 12px; color: var(--text-muted); }
-  .tier-discount { text-align: right; flex-shrink: 0; }
-  .tier-pct { font-family: var(--font-display); font-size: 42px; color: var(--amber); line-height: 1; }
-  .tier-pct-label { font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #4A5568; }
-  .tier-apply-btn { background: var(--amber); color: var(--near-black); padding: 14px; border-radius: 8px; font-size: 13px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; cursor: pointer; border: none; width: 100%; margin-top: 4px; transition: background .15s; }
-  .tier-apply-btn:hover { background: #FFB830; }
-
-  /* ── TESTIMONIALS ── */
-  .testimonials { background: #080D15; padding: 5rem 3rem; }
-  .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 2.5rem; }
-  .test-card { background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 10px; padding: 1.6rem; }
-  .test-stars { color: var(--amber); font-size: 14px; margin-bottom: .8rem; letter-spacing: 2px; }
-  .test-text { font-size: 14px; line-height: 1.7; color: #B0BAC8; margin-bottom: 1.2rem; font-style: italic; }
-  .test-author { display: flex; align-items: center; gap: 10px; }
-  .test-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--dark-border); }
-  .test-avatar-init { width: 40px; height: 40px; border-radius: 50%; background: #1A2A3A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: var(--amber); border: 2px solid var(--dark-border); flex-shrink: 0; }
-  .test-name { font-size: 13px; font-weight: 700; color: var(--text-bright); }
-  .test-role { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
-
-  /* ── SERVICE AREA MAP ── */
-  .service-section { background: #070C14; padding: 5rem 3rem; }
-  .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 2.5rem; }
-  .service-map { position: relative; border-radius: 12px; overflow: hidden; border: 2px solid var(--dark-border); }
-  .service-map img { width: 100%; height: 400px; object-fit: cover; display: block; filter: grayscale(40%) brightness(.8); }
-  .map-overlay { position: absolute; inset: 0; background: rgba(8,13,21,.3); display: flex; align-items: center; justify-content: center; }
-  .map-pin { background: var(--amber); color: var(--near-black); border-radius: 50px; padding: 12px 20px; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
-  .service-list { display: flex; flex-direction: column; gap: 12px; }
-  .service-item { display: flex; align-items: center; gap: 12px; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 8px; padding: 1rem 1.2rem; }
-  .service-item i { color: var(--amber); font-size: 18px; flex-shrink: 0; }
-  .service-item-text h4 { font-size: 13px; font-weight: 700; color: var(--text-bright); margin-bottom: 2px; }
-  .service-item-text p { font-size: 12px; color: var(--text-muted); }
-
-  /* ── PERSONAL TOUCH / TEAM ── */
-  .team-section { background: #080D15; padding: 5rem 3rem; }
-  .team-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; }
-  .team-photo-wrap { position: relative; }
-  .team-photo { width: 100%; height: 420px; object-fit: cover; border-radius: 12px; display: block; border: 2px solid var(--dark-border); }
-  .team-quote-card { position: absolute; bottom: -20px; right: -20px; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 10px; padding: 1.2rem 1.4rem; max-width: 280px; }
-  .team-quote-text { font-size: 13px; color: #B0BAC8; font-style: italic; line-height: 1.6; margin-bottom: .7rem; }
-  .team-quote-attr { font-size: 12px; font-weight: 700; color: var(--amber); }
-  .team-right h2 { font-family: var(--font-display); font-size: 50px; color: #fff; line-height: 1; letter-spacing: 1px; margin-bottom: 1rem; }
-  .team-right h2 span { color: var(--amber); }
-  .team-right > p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.8rem; }
-  .personal-points { display: flex; flex-direction: column; gap: 14px; margin-bottom: 2rem; }
-  .personal-point { display: flex; gap: 12px; align-items: flex-start; }
-  .pp-icon { width: 36px; height: 36px; border-radius: 8px; background: #0D1A10; border: 1px solid #1A3020; display: flex; align-items: center; justify-content: center; color: var(--green-trade); font-size: 17px; flex-shrink: 0; }
-  .pp-text h4 { font-size: 14px; font-weight: 700; color: var(--text-bright); margin-bottom: 3px; }
-  .pp-text p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-
-  /* ── CTA BAND ── */
-  .cta-band { position: relative; overflow: hidden; min-height: 300px; display: flex; align-items: center; }
-  .cta-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1600&q=80') center/cover no-repeat; }
-  .cta-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(245,166,35,.97) 0%, rgba(220,140,20,.93) 60%, rgba(180,100,0,.7) 100%); }
-  .cta-content { position: relative; z-index: 2; padding: 4rem 3rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; width: 100%; }
-  .cta-content h2 { font-family: var(--font-display); font-size: 58px; color: var(--near-black); line-height: 1; letter-spacing: 1px; margin-bottom: .6rem; }
-  .cta-content p { font-size: 15px; color: rgba(12,16,24,.65); max-width: 520px; }
-  .cta-buttons { display: flex; gap: 12px; flex-direction: column; min-width: 220px; }
-  .btn-dark-lg { background: var(--near-black); color: var(--amber); padding: 15px 28px; border-radius: 6px; font-size: 13px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-  .btn-dark-lg:hover { background: #0D1520; }
-  .btn-border-dark { background: transparent; color: var(--near-black); padding: 14px 28px; border-radius: 6px; font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; border: 2px solid rgba(12,16,24,.35); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-  .btn-border-dark:hover { background: rgba(12,16,24,.1); }
-
-  /* ── QUOTE FORM STRIP ── */
-  .quote-strip { background: var(--dark-card); border-top: 1px solid var(--dark-border); border-bottom: 1px solid var(--dark-border); padding: 3rem; }
-  .quote-strip-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: center; }
-  .quote-strip-left h3 { font-family: var(--font-display); font-size: 36px; color: #fff; letter-spacing: 1px; margin-bottom: .4rem; }
-  .quote-strip-left p { font-size: 13px; color: var(--text-muted); }
-  .quote-form { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; }
-  .form-input { background: var(--near-black); border: 1px solid var(--dark-border); border-radius: 6px; padding: 12px 16px; font-size: 13px; color: var(--text-bright); font-family: var(--font-body); width: 100%; }
-  .form-input::placeholder { color: #3A4555; }
-  .form-input:focus { outline: none; border-color: var(--amber); }
-
-  /* ── FOOTER ── */
-  footer { background: #07090F; border-top: 1px solid #111825; padding: 4rem 3rem 2rem; }
-  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
-  .footer-brand h2 { font-family: var(--font-display); font-size: 28px; letter-spacing: 2px; color: var(--amber); margin-bottom: .8rem; }
-  .footer-brand p { font-size: 13px; color: #4A5568; line-height: 1.7; max-width: 280px; margin-bottom: 1.2rem; }
-  .footer-contact-row { display: flex; flex-direction: column; gap: 8px; }
-  .footer-contact-row a { font-size: 13px; color: #5A6580; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-  .footer-contact-row a:hover { color: var(--amber); }
-  .footer-col h4 { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #3A4555; margin-bottom: 1rem; }
-  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .footer-col ul li a { font-size: 13px; color: #4A5568; text-decoration: none; }
-  .footer-col ul li a:hover { color: var(--amber); }
-  .footer-bottom { border-top: 1px solid #111825; padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; }
-  .footer-copy { font-size: 12px; color: #2A3040; }
-  .footer-badges { display: flex; gap: 10px; }
-  .footer-badge { background: #0D1420; border: 1px solid #1A2535; border-radius: 5px; padding: 5px 12px; font-size: 11px; font-weight: 700; color: #3A5070; letter-spacing: .5px; }
-
-  /* ── MISC ── */
-  .amber-line { display: inline-block; width: 48px; height: 3px; background: var(--amber); border-radius: 2px; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Howdy Lighting | DFW Commercial & Residential Lighting Supplier</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 antialiased">
 
-<!-- TOPBAR -->
-<div class="topbar">
-  <div class="topbar-left">
-    <a href="tel:+12145550100"><i class="ti ti-phone"></i> (214) 555-0100</a>
-    <span class="topbar-sep">|</span>
-    <a href="sms:+12145550100"><i class="ti ti-message"></i> Text Us</a>
-    <span class="topbar-sep">|</span>
-    <a href="mailto:hello@howdylighting.com"><i class="ti ti-mail"></i> hello@howdylighting.com</a>
-    <span class="topbar-sep">|</span>
-    <a href="#"><i class="ti ti-map-pin"></i> South Dallas, TX — Mon–Fri 8am–6pm</a>
-  </div>
-  <div class="topbar-right">🤠 &nbsp;DFW's Lighting Supplier</div>
-</div>
+    <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2 font-medium">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                📍 Serving the Entire DFW Metroplex | Local Warehouse Stock
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="tel:1234567890" class="hover:text-amber-500 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amber-500"></i> Call / Text: (214) 555-0190
+                </a>
+                <a href="#portal" class="text-amber-500 font-semibold hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-lock-open text-xs"></i> Contractor/Distributor Portal
+                </a>
+            </div>
+        </div>
+    </div>
 
-<!-- NAV -->
-<nav>
-  <div class="logo">
-    <div class="logo-icon">
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.48 1.26 4.67 3.18 5.96L9 20h6l.82-5.04C17.74 13.67 19 11.48 19 9c0-3.87-3.13-7-7-7zm0 15c-.55 0-1-.45-1-1h2c0 .55-.45 1-1 1zm3-3H9l-.52-3.2C7.58 10.1 7 9.6 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 .6-.58 1.1-1.48 1.8L15 14z"/></svg>
-    </div>
-    <span>HOWDY<span style="color:#2a3040"> LIGHTING</span></span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#products">Products</a></li>
-    <li><a href="#commercial">Commercial</a></li>
-    <li><a href="#delivery">Delivery</a></li>
-    <li><a href="#trade">Trade Pricing</a></li>
-    <li><a href="#about">About Us</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <span class="nav-phone"><i class="ti ti-phone-filled"></i> (214) 555-0100</span>
-    <button class="btn-sm btn-outline-sm">Sign In</button>
-    <button class="btn-sm btn-amber-sm">Get a Quote</button>
-  </div>
-</nav>
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-xs border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-slate-900 text-amber-500 p-2.5 rounded-lg font-black text-xl tracking-wider">
+                    HOWDY
+                </div>
+                <div class="leading-none">
+                    <span class="block text-lg font-bold tracking-tight text-slate-900">LIGHTING</span>
+                    <span class="text-[10px] uppercase tracking-widest font-semibold text-slate-400 block mt-0.5">South Dallas, TX</span>
+                </div>
+            </div>
 
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-beam"></div>
-  <div class="hero-content">
-    <div class="eyebrow">South Dallas Commercial LED Supplier</div>
-    <h1>LIGHT UP<br><em>DFW</em><br>PROPERLY.</h1>
-    <p class="hero-desc">Local stock. ~3-hour delivery to your jobsite. Expert lighting layout support for contractors and distributors across the entire Metroplex — backed by a real 5-year warranty.</p>
-    <div class="hero-ctas">
-      <button class="btn-primary"><i class="ti ti-bolt"></i> &nbsp;Shop All Products</button>
-      <button class="btn-ghost">Request a Quote →</button>
-    </div>
-    <div class="hero-badges">
-      <span class="hero-badge"><i class="ti ti-circle-check-filled"></i> Free local pickup</span>
-      <span class="hero-badge"><i class="ti ti-circle-check-filled"></i> DLC & UL Listed</span>
-      <span class="hero-badge"><i class="ti ti-circle-check-filled"></i> No login needed to browse</span>
-    </div>
-  </div>
-  <div class="hero-photo-stack">
-    <div class="hero-photo-card">
-      <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=320&q=80" alt="Warehouse high bay LED lighting">
-    </div>
-    <div class="hero-photo-card tall">
-      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=320&q=80" alt="LED parking lot lighting at night">
-    </div>
-  </div>
-</section>
+            <nav class="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-600">
+                <a href="#catalog" class="hover:text-slate-900 transition-colors flex items-center gap-1">Commercial <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i></a>
+                <a href="#catalog" class="hover:text-slate-900 transition-colors flex items-center gap-1">Residential <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i></a>
+                <a href="#catalog" class="hover:text-slate-900 transition-colors">Poles & Tenons</a>
+                <a href="#services" class="hover:text-slate-900 transition-colors">Layout Support</a>
+                <a href="#delivery" class="hover:text-slate-900 transition-colors">Delivery</a>
+            </nav>
 
-<!-- ── TRUST BAR ── -->
-<div class="trust-bar">
-  <div class="trust-inner">
-    <div class="trust-item">
-      <div class="trust-icon"><i class="ti ti-clock"></i></div>
-      <div>
-        <div class="trust-label">Local Delivery</div>
-        <div class="trust-val">~3 Hours to Jobsite</div>
-      </div>
-    </div>
-    <div class="trust-item">
-      <div class="trust-icon"><i class="ti ti-map-pin"></i></div>
-      <div>
-        <div class="trust-label">Coverage Zone</div>
-        <div class="trust-val">30-Mile DFW Radius</div>
-      </div>
-    </div>
-    <div class="trust-icon" style="display:none"></div>
-    <div class="trust-item">
-      <div class="trust-icon"><i class="ti ti-shield-check"></i></div>
-      <div>
-        <div class="trust-label">Product Warranty</div>
-        <div class="trust-val">5-Year Coverage</div>
-      </div>
-    </div>
-    <div class="trust-item">
-      <div class="trust-icon"><i class="ti ti-rosette-discount-check"></i></div>
-      <div>
-        <div class="trust-label">Trade Discount</div>
-        <div class="trust-val">Up to 40% Off for Trade</div>
-      </div>
-    </div>
-    <div class="trust-item">
-      <div class="trust-icon"><i class="ti ti-package"></i></div>
-      <div>
-        <div class="trust-label">Inventory</div>
-        <div class="trust-val">In Stock, Not Backordered</div>
-      </div>
-    </div>
-  </div>
-</div>
+            <div class="flex items-center gap-4">
+                <div class="relative hidden md:block w-64">
+                    <input type="text" placeholder="Search commercial specs, SKUs..." class="w-full bg-slate-100 text-xs rounded-full py-2.5 pl-4 pr-10 border border-transparent focus:border-slate-200 focus:bg-white focus:outline-hidden transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400 text-xs"></i>
+                </div>
+                <a href="#quote" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs uppercase tracking-wider py-3 px-5 rounded-md transition-all shadow-xs shadow-amber-600/10">
+                    Request a Quote
+                </a>
+            </div>
+        </div>
+    </header>
 
-<!-- ── PRODUCT CATALOG ── -->
-<section class="catalog-section" id="products">
-  <div class="sec-eyebrow">Full Product Catalog</div>
-  <div class="sec-title">EVERY APPLICATION COVERED</div>
-  <p class="sec-sub">Commercial, industrial, and residential LED solutions — all in local stock, ready to ship or pick up same day.</p>
+    <section class="relative bg-white py-12 lg:py-24 overflow-hidden border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6 max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-800 text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-200/60">
+                    <i class="fa-solid fa-truck-fast"></i> 3-Hour Jobsite Courier Across DFW
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+                    DFW’s Commercial Lighting Partner. <span class="text-amber-600">In Stock. On Site.</span>
+                </h1>
+                <p class="text-slate-600 text-lg leading-relaxed">
+                    We supply Texas-tough commercial downlights, industrial high bays, and architectural poles. Engineered with tier-one components, backed by real 5-year structural warranties, and complete with expert photometric layout support.
+                </p>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                    <a href="#catalog" class="bg-slate-900 hover:bg-slate-800 text-white text-center font-bold px-8 py-4 rounded-md transition-all flex items-center justify-center gap-2">
+                        Browse Product Catalog <i class="fa-solid fa-arrow-right text-xs text-amber-500"></i>
+                    </a>
+                    <a href="#portal" class="border-2 border-slate-200 hover:border-slate-900 text-slate-700 hover:text-slate-900 text-center font-bold px-8 py-3.5 rounded-md transition-all">
+                        Apply for Trade Pricing (20%–40% Off)
+                    </a>
+                </div>
+                <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-100 text-center sm:text-left">
+                    <div>
+                        <span class="block text-2xl font-bold text-slate-900">5-Year</span>
+                        <span class="text-xs text-slate-500 font-medium">Standard Warranty</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-slate-900">100%</span>
+                        <span class="text-xs text-slate-500 font-medium">DFW Owned & Operated</span>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-bold text-slate-900">B2B</span>
+                        <span class="text-xs text-slate-500 font-medium">Approved Multi-Tiers</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-6 relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-amber-500 to-amber-600 rounded-2xl transform rotate-2 opacity-5 scale-102"></div>
+                <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80" alt="Modern commercial architectural development in Dallas" class="relative rounded-2xl shadow-xl w-full object-cover h-[480px] border border-slate-100">
+                <div class="absolute bottom-6 left-6 right-6 sm:right-auto bg-white/95 backdrop-blur-xs p-4 rounded-xl shadow-lg border border-slate-100 flex items-center gap-4 max-w-sm">
+                    <div class="bg-amber-500 text-white p-3 rounded-lg flex-shrink-0">
+                        <i class="fa-solid fa-warehouse text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900">South Dallas Warehouse Stock</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">Skip the weeks of freight delays. Collect from dispatch today or order directly to your site.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <div class="catalog-grid">
-    <!-- Row 1 -->
-    <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="LED parking lot area lights" class="cat-card-img">
-      <div class="cat-card-body">
-        <span class="cat-card-badge badge-outdoor">Outdoor</span>
-        <h3>Parking Lot / Area Lights</h3>
-        <p>Shoebox-style LED fixtures for lots, driveways, and commercial perimeters. 150W–450W.</p>
-        <div class="cat-card-link"><i class="ti ti-arrow-right"></i> Browse Fixtures</div>
-      </div>
-    </div>
-    <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&q=80" alt="Warehouse LED high bay lighting" class="cat-card-img">
-      <div class="cat-card-body">
-        <span class="cat-card-badge badge-indoor">Indoor</span>
-        <h3>Warehouse / Industrial High Bays</h3>
-        <p>Linear and UFO round high bays for ceilings 15–45 ft. Built for 24/7 operation.</p>
-        <div class="cat-card-link"><i class="ti ti-arrow-right"></i> Browse Fixtures</div>
-      </div>
-    </div>
-    <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80" alt="LED office flat panel lighting" class="cat-card-img">
-      <div class="cat-card-body">
-        <span class="cat-card-badge badge-indoor">Indoor</span>
-        <h3>Commercial Office Lighting</h3>
-        <p>Flat panels, troffers, and downlights for drop-ceiling offices, retail, and lobbies.</p>
-        <div class="cat-card-link"><i class="ti ti-arrow-right"></i> Browse Fixtures</div>
-      </div>
-    </div>
-    <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1615916197488-14cf50c4ab5d?w=400&q=80" alt="Residential LED home lighting" class="cat-card-img">
-      <div class="cat-card-body">
-        <span class="cat-card-badge badge-indoor">Residential</span>
-        <h3>Residential Lighting</h3>
-        <p>Indoor and outdoor LED fixtures for homeowners upgrading from legacy systems.</p>
-        <div class="cat-card-link"><i class="ti ti-arrow-right"></i> Browse Fixtures</div>
-      </div>
-    </div>
-    <!-- Row 2 -->
-    <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1520453803296-c39eabe2dab4?w=400&q=80" alt="LED wall pack exterior building" class="cat-card-img">
-      <div class="cat-card-body">
-        <span class="cat-card-badge badge-outdoor">Outdoor</span>
-        <h3>Wall Packs</h3>
-        <p>Full cut-off and rotatable wall packs for building exteriors and security applications.</p>
-        <div class="cat-card-link"><i class="ti ti-arrow-right"></i> Browse Fixtures</div>
-      </div>
-    </div>
-    <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=400&q=80" alt="Commercial building industrial exterior" class="cat-card-img">
-      <div class="cat-card-body">
-        <span class="cat-card-badge badge-outdoor">Outdoor</span>
-        <h3>Poles & Tenons</h3>
-        <p>Aluminum and steel poles in 20–40 ft heights. Separate delivery pricing for pole orders.</p>
-        <div class="cat-card-link"><i class="ti ti-arrow-right"></i> Browse Poles</div>
-      </div>
-    </div>
-    <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&q=80" alt="LED exit sign emergency lighting" class="cat-card-img">
-      <div class="cat-card-body">
-        <span class="cat-card-badge badge-specialty">Code Required</span>
-        <h3>Exit & Emergency Lighting</h3>
-        <p>Code-compliant exit signage and battery-backup emergency units. UL Listed.</p>
-        <div class="cat-card-link"><i class="ti ti-arrow-right"></i> Browse Units</div>
-      </div>
-    </div>
-    <div class="cat-card">
-      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80" alt="Hazardous location specialty industrial lighting" class="cat-card-img">
-      <div class="cat-card-body">
-        <span class="cat-card-badge badge-specialty">Specialty</span>
-        <h3>Hazardous Location</h3>
-        <p>Explosion-proof and classified-location fixtures for refineries, plants, and chemical environments.</p>
-        <div class="cat-card-link"><i class="ti ti-arrow-right"></i> Browse Fixtures</div>
-      </div>
-    </div>
-  </div>
+    <section class="bg-slate-50 py-12 border-b border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200/60 shadow-xs flex gap-4">
+                    <div class="text-amber-600 mt-1"><i class="fa-solid fa-bolt-lightning text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-base text-slate-900">3-Hour Jobsite Courier</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Rapid distribution within 30 miles of downtown Dallas for time-critical contractor schedules.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200/60 shadow-xs flex gap-4">
+                    <div class="text-amber-600 mt-1"><i class="fa-solid fa-shield-halved text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-base text-slate-900">5-Year True Warranty</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Premium electronic drivers engineered to easily outperform cheap, unbranded online alternatives.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200/60 shadow-xs flex gap-4">
+                    <div class="text-amber-600 mt-1"><i class="fa-solid fa-compass-drafting text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-base text-slate-900">Complimentary Layouts</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Submit project architectural files; our engineers will map out precise photometric compliance.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200/60 shadow-xs flex gap-4">
+                    <div class="text-amber-600 mt-1"><i class="fa-solid fa-map-location-dot text-xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-base text-slate-900">South Dallas Pickup</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Convenient warehouse location off major logistics corridors for free immediate counter pickup.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <!-- Spec Sheet CTA -->
-  <div style="margin-top:2rem; background:var(--dark-card); border:1px solid var(--dark-border); border-radius:10px; padding:1.4rem 1.8rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
-    <div style="display:flex; align-items:center; gap:14px;">
-      <div style="width:44px;height:44px;background:#0D1A28;border:1px solid #1A2A40;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--amber);font-size:22px;flex-shrink:0;">
-        <i class="ti ti-file-type-pdf"></i>
-      </div>
-      <div>
-        <div style="font-size:14px;font-weight:700;color:var(--text-bright);">Every product includes a downloadable PDF spec sheet</div>
-        <div style="font-size:12px;color:var(--text-muted);">Perfect for submittal packages, project managers, and inspection documentation.</div>
-      </div>
-    </div>
-    <button class="btn-ghost" style="white-space:nowrap;font-size:12px;padding:10px 20px;"><i class="ti ti-download"></i> &nbsp;Download Catalog PDF</button>
-  </div>
-</section>
+    <section id="catalog" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600 block mb-2">Supplier Catalog</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-4xl">Engineered Lighting Categories</h2>
+                </div>
+                <p class="text-slate-500 max-w-md text-sm leading-relaxed">
+                    Filter by architectural application. All items feature complete structural documentation, submittal sheets, and spec files required for bid approvals.
+                </p>
+            </div>
 
-<!-- ── WHY HOWDY ── -->
-<section class="why-section" id="commercial">
-  <div class="why-grid">
-    <div class="why-img-stack">
-      <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=80" alt="Well-lit commercial warehouse with LED high bays" class="why-img-main">
-      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Brightly lit parking lot at night" class="why-img-inset">
-      <div class="why-stat-card">
-        <div class="why-stat-num">5YR</div>
-        <div class="why-stat-label">Warranty on every unit</div>
-      </div>
-    </div>
-    <div class="why-right">
-      <div class="sec-eyebrow">Why Howdy Lighting</div>
-      <h2>NOT YOUR <span>AMAZON</span><br>BRAND.</h2>
-      <p>We stock and supply the same products that contractors, municipalities, and property managers need when cheap drivers and no-name fixtures aren't an option. High-quality components, real warranty support, and a team that will walk your site with you.</p>
-      <div class="why-features">
-        <div class="feat">
-          <div class="feat-icon"><i class="ti ti-truck"></i></div>
-          <h4>3-Hour Jobsite Delivery</h4>
-          <p>Order before noon, on your site by end of day — within 30 miles of Downtown Dallas.</p>
-        </div>
-        <div class="feat">
-          <div class="feat-icon"><i class="ti ti-currency-dollar"></i></div>
-          <h4>Verified Trade Pricing</h4>
-          <p>Contractors 20% off. Distributors 40% off. Pricing unlocked after free account approval.</p>
-        </div>
-        <div class="feat">
-          <div class="feat-icon"><i class="ti ti-walk"></i></div>
-          <h4>Job Walk Service</h4>
-          <p>We'll visit your site, spec the right fixtures and quantities before you order a single unit.</p>
-        </div>
-        <div class="feat">
-          <div class="feat-icon"><i class="ti ti-bulb"></i></div>
-          <h4>Lighting Layout Support</h4>
-          <p>Need a photometric plan? We assist with spacing, output, and fixture selection at no charge.</p>
-        </div>
-        <div class="feat">
-          <div class="feat-icon"><i class="ti ti-shield-check"></i></div>
-          <h4>5-Year Warranty</h4>
-          <p>Real replacement support — not a returns portal. We stand behind every product we ship.</p>
-        </div>
-        <div class="feat">
-          <div class="feat-icon"><i class="ti ti-certificate"></i></div>
-          <h4>DLC & UL Listed</h4>
-          <p>Every commercial fixture meets DLC and UL certification standards for code compliance.</p>
-        </div>
-      </div>
-      <div class="why-cta-row">
-        <button class="btn-primary">Shop Products</button>
-        <button class="btn-ghost">Learn More About Us</button>
-      </div>
-    </div>
-  </div>
-</section>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:border-slate-200 hover:shadow-lg transition-all flex flex-col h-full">
+                    <div class="h-56 relative overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1548345680-f5475ea5df84?auto=format&fit=crop&w=600&q=80" alt="Parking lot poles and area lighting setups" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:text-amber-600 transition-colors">Parking Lot & Outdoor Area</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed flex-grow">High-output architectural fixtures with multi-mount adaptors, dark-sky compliance, and integrated surge protection components.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-slate-700">
+                            <span class="flex items-center gap-1"><i class="fa-regular fa-file-pdf text-rose-600"></i> Specs Available</span>
+                            <span class="text-slate-400 group-hover:text-slate-900 transition-colors">View Category <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
 
-<!-- ── NUMBERS BAR ── -->
-<div class="numbers-bar">
-  <div class="numbers-inner">
-    <div class="num-item">
-      <div class="num-val">500+</div>
-      <div class="num-label">Contractors Served in DFW</div>
-    </div>
-    <div class="num-item">
-      <div class="num-val">3HRS</div>
-      <div class="num-label">Average Delivery Time</div>
-    </div>
-    <div class="num-item">
-      <div class="num-val">5YR</div>
-      <div class="num-label">Warranty on All Products</div>
-    </div>
-    <div class="num-item">
-      <div class="num-val">40%</div>
-      <div class="num-label">Distributor Discount Off List</div>
-    </div>
-  </div>
-</div>
+                <div class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:border-slate-200 hover:shadow-lg transition-all flex flex-col h-full">
+                    <div class="h-56 relative overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80" alt="Industrial warehouse bay lighting layout" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:text-amber-600 transition-colors">Warehouse Linear & Round High Bays</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed flex-grow">Industrial industrial grade options engineered for extreme heat dissipation profiles, long lifespans, and high-ceiling illumination metrics.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-slate-700">
+                            <span class="flex items-center gap-1"><i class="fa-regular fa-file-pdf text-rose-600"></i> Specs Available</span>
+                            <span class="text-slate-400 group-hover:text-slate-900 transition-colors">View Category <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
 
-<!-- ── DELIVERY SECTION ── -->
-<section class="delivery-section" id="delivery">
-  <div class="sec-eyebrow">Delivery & Fulfillment</div>
-  <div class="sec-title">WE GET IT THERE — FAST</div>
-  <p class="sec-sub">Three ways to get your order: local courier, FedEx shipping, or free pickup at our South Dallas warehouse.</p>
-  <div class="delivery-grid">
-    <div class="del-card">
-      <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&q=80" alt="Courier delivery truck DFW" class="del-card-img">
-      <div class="del-card-body">
-        <div class="del-icon-wrap"><i class="ti ti-truck-delivery"></i></div>
-        <h3>Local Courier Delivery</h3>
-        <p>Fast, direct delivery within 30 miles of Downtown Dallas. Same-day available for morning orders. Built for contractors who can't wait 3 days for a shipment to clear a distribution center.</p>
-        <div class="del-tag"><i class="ti ti-clock" style="font-size:13px"></i> Same-day available</div>
-      </div>
-    </div>
-    <div class="del-card">
-      <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&q=80" alt="FedEx shipping boxes warehouse" class="del-card-img">
-      <div class="del-card-body">
-        <div class="del-icon-wrap"><i class="ti ti-package"></i></div>
-        <h3>FedEx Nationwide Shipping</h3>
-        <p>Outside the courier zone? No problem. We ship via FedEx with full tracking for customers across Texas and the US. Competitive rates on all standard-size fixtures and accessories.</p>
-        <div class="del-tag"><i class="ti ti-map-pin" style="font-size:13px"></i> Ships anywhere in the US</div>
-      </div>
-    </div>
-    <div class="del-card">
-      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80" alt="Warehouse pickup dock South Dallas" class="del-card-img">
-      <div class="del-card-body">
-        <div class="del-icon-wrap"><i class="ti ti-building-warehouse"></i></div>
-        <h3>Free Pickup — South Dallas</h3>
-        <p>Pick up your order at our South Dallas warehouse at zero extra charge. Call ahead and your order will be staged, labeled, and ready when you pull up. No waiting around.</p>
-        <div class="del-tag"><i class="ti ti-coin-off" style="font-size:13px"></i> No fees, no minimums</div>
-      </div>
-    </div>
-  </div>
-  <!-- Pole delivery note -->
-  <div style="margin-top:1.5rem; background:#0A1520; border:1px solid #0F2030; border-radius:8px; padding:1rem 1.4rem; display:flex; gap:12px; align-items:flex-start;">
-    <i class="ti ti-info-circle" style="color:var(--amber);font-size:20px;flex-shrink:0;margin-top:2px;"></i>
-    <div style="font-size:13px; color:var(--text-muted); line-height:1.6;"><strong style="color:var(--text-bright);">Pole & Tenon Delivery:</strong> Poles and large structural components have separate delivery pricing due to size and freight requirements. Contact us for a delivery quote on any pole order — we'll find the most cost-effective option for your project.</div>
-  </div>
-</section>
+                <div class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:border-slate-200 hover:shadow-lg transition-all flex flex-col h-full">
+                    <div class="h-56 relative overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Commercial corporate office architectural flat panels" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:text-amber-600 transition-colors">Commercial Flat Panels & Downlights</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed flex-grow">Recessed edge-lit standard assemblies and color-selectable corporate workspace options for architectural buildouts.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-slate-700">
+                            <span class="flex items-center gap-1"><i class="fa-regular fa-file-pdf text-rose-600"></i> Specs Available</span>
+                            <span class="text-slate-400 group-hover:text-slate-900 transition-colors">View Category <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
 
-<!-- ── TRADE PRICING ── -->
-<section class="trade-section" id="trade">
-  <div class="trade-inner">
-    <div class="trade-left">
-      <div class="sec-eyebrow">Contractor & Distributor Accounts</div>
-      <h2>SEE <span>TRADE PRICING.</span><br>ONE-TIME APPROVAL.</h2>
-      <p>Pricing is not publicly visible. Contractors and distributors register once, we verify your details, and your discount is unlocked permanently — no fees, no subscription, no hassle.</p>
-      <div class="trade-steps">
-        <div class="trade-step">
-          <div class="trade-step-num">1</div>
-          <div class="trade-step-text">
-            <h4>Register your business</h4>
-            <p>Company name, address, resale/tax ID, contact person, and website or portfolio.</p>
-          </div>
-        </div>
-        <div class="trade-step">
-          <div class="trade-step-num">2</div>
-          <div class="trade-step-text">
-            <h4>Manual verification</h4>
-            <p>Our team reviews and approves your account — typically within 1 business day.</p>
-          </div>
-        </div>
-        <div class="trade-step">
-          <div class="trade-step-num">3</div>
-          <div class="trade-step-text">
-            <h4>Pricing unlocked</h4>
-            <p>Log in to see your tier discount applied automatically across the entire catalog.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div class="tiers">
-        <div class="tier-card featured">
-          <div class="tier-icon contractor"><i class="ti ti-hard-hat"></i></div>
-          <div class="tier-info">
-            <h4>Contractor Account</h4>
-            <p>Licensed contractors, electricians, and commercial installers. Valid trade license or portfolio required.</p>
-          </div>
-          <div class="tier-discount">
-            <div class="tier-pct">20%</div>
-            <div class="tier-pct-label">Off all products</div>
-          </div>
-        </div>
-        <div class="tier-card">
-          <div class="tier-icon distributor"><i class="ti ti-building-store"></i></div>
-          <div class="tier-info">
-            <h4>Distributor Account</h4>
-            <p>Wholesale distributors and resellers. Resale certificate and tax ID required for approval.</p>
-          </div>
-          <div class="tier-discount">
-            <div class="tier-pct" style="color:var(--green-trade)">40%</div>
-            <div class="tier-pct-label">Off all products</div>
-          </div>
-        </div>
-        <!-- Registration form strip -->
-        <div style="background:var(--near-black); border:1px solid var(--dark-border); border-radius:10px; padding:1.4rem;">
-          <div style="font-size:14px; font-weight:700; color:var(--text-bright); margin-bottom:.4rem;">Apply for a Trade Account</div>
-          <div style="font-size:12px; color:var(--text-muted); margin-bottom:1rem;">Takes 2 minutes. Approval in 1 business day.</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-            <input type="text" placeholder="Company Name" class="form-input">
-            <input type="text" placeholder="Resale / Tax ID" class="form-input">
-            <input type="text" placeholder="Contact Person" class="form-input">
-            <input type="tel" placeholder="Phone Number" class="form-input">
-          </div>
-          <select class="form-input" style="margin-bottom:8px; width:100%;">
-            <option value="" disabled selected>Account Type — Contractor or Distributor?</option>
-            <option>Contractor</option>
-            <option>Distributor</option>
-          </select>
-          <button class="tier-apply-btn"><i class="ti ti-user-plus"></i> &nbsp;Submit Application</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+                <div class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:border-slate-200 hover:shadow-lg transition-all flex flex-col h-full">
+                    <div class="h-56 relative overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Heavy duty exterior structural wall pack installations" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:text-amber-600 transition-colors">Commercial Exterior Wall Packs</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed flex-grow">Weatherproof perimeter security setups, forward-throw optics, and integrated photo-control sensor options.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-slate-700">
+                            <span class="flex items-center gap-1"><i class="fa-regular fa-file-pdf text-rose-600"></i> Specs Available</span>
+                            <span class="text-slate-400 group-hover:text-slate-900 transition-colors">View Category <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
 
-<!-- ── TESTIMONIALS ── -->
-<section class="testimonials">
-  <div class="sec-eyebrow">What Contractors Say</div>
-  <div class="sec-title">BUILT ON REAL RELATIONSHIPS</div>
-  <p class="sec-sub">We work with the contractors, electricians, and property managers who keep DFW lit. Here's what they say.</p>
-  <div class="test-grid">
-    <div class="test-card">
-      <div class="test-stars">★★★★★</div>
-      <div class="test-text">"We had a large parking lot job go sideways on a Tuesday and needed 24 shoebox fixtures by Thursday. Howdy had them at the site by noon Wednesday. That kind of response is why we call them first every time."</div>
-      <div class="test-author">
-        <div class="test-avatar-init">MT</div>
-        <div>
-          <div class="test-name">Marcus T.</div>
-          <div class="test-role">Commercial Electrician — Dallas, TX</div>
-        </div>
-      </div>
-    </div>
-    <div class="test-card">
-      <div class="test-stars">★★★★★</div>
-      <div class="test-text">"I've used three other lighting suppliers in DFW. The quality difference is real. Their drivers don't fail in 18 months like the Amazon-brand stuff. Products look better, last longer. We're switching our whole distributor account here."</div>
-      <div class="test-author">
-        <div class="test-avatar-init">RC</div>
-        <div>
-          <div class="test-name">Rosa C.</div>
-          <div class="test-role">Lighting Distributor — Fort Worth, TX</div>
-        </div>
-      </div>
-    </div>
-    <div class="test-card">
-      <div class="test-stars">★★★★★</div>
-      <div class="test-text">"They walked the job with us, spec'd the high bays for our 35-ft warehouse, and had the photometric layout ready the next morning. No other supplier offers that. It saved us two weeks of back-and-forth with our PM."</div>
-      <div class="test-author">
-        <div class="test-avatar-init">JB</div>
-        <div>
-          <div class="test-name">James B.</div>
-          <div class="test-role">General Contractor — Plano, TX</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- Trust logos row -->
-  <div style="margin-top:2.5rem; border-top:1px solid var(--dark-border); padding-top:2rem; display:flex; align-items:center; gap:2rem; flex-wrap:wrap;">
-    <span style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#3A4555; white-space:nowrap;">Trusted by:</span>
-    <span style="font-size:13px; font-weight:700; color:#3A4A5A; padding:6px 16px; background:#0D1420; border:1px solid #1A2535; border-radius:20px;">✓ Licensed General Contractors</span>
-    <span style="font-size:13px; font-weight:700; color:#3A4A5A; padding:6px 16px; background:#0D1420; border:1px solid #1A2535; border-radius:20px;">✓ Commercial Electricians</span>
-    <span style="font-size:13px; font-weight:700; color:#3A4A5A; padding:6px 16px; background:#0D1420; border:1px solid #1A2535; border-radius:20px;">✓ Property Management Firms</span>
-    <span style="font-size:13px; font-weight:700; color:#3A4A5A; padding:6px 16px; background:#0D1420; border:1px solid #1A2535; border-radius:20px;">✓ Wholesale Distributors</span>
-    <span style="font-size:13px; font-weight:700; color:#3A4A5A; padding:6px 16px; background:#0D1420; border:1px solid #1A2535; border-radius:20px;">✓ Municipal Projects</span>
-  </div>
-</section>
+                <div class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:border-slate-200 hover:shadow-lg transition-all flex flex-col h-full">
+                    <div class="h-56 relative overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=600&q=80" alt="Square steel light poles assemblies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:text-amber-600 transition-colors">Structural Poles & Tenons</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed flex-grow">Square and round steel/aluminum anchor-base poles with customizable height, thickness, and wind-rating specs.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-slate-700">
+                            <span class="flex items-center gap-1"><i class="fa-regular fa-file-pdf text-rose-600"></i> Specs Available</span>
+                            <span class="text-slate-400 group-hover:text-slate-900 transition-colors">View Category <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
 
-<!-- ── SERVICE AREA ── -->
-<section class="service-section">
-  <div class="sec-eyebrow">Service Coverage</div>
-  <div class="sec-title">WE SERVE ALL OF DFW</div>
-  <p class="sec-sub">Based in South Dallas with delivery coverage across the entire Metroplex — from downtown to the suburbs.</p>
-  <div class="service-grid">
-    <div class="service-map">
-      <img src="https://images.unsplash.com/photo-1546422904-90eab23c3d7e?w=800&q=80" alt="Dallas Texas cityscape aerial">
-      <div class="map-overlay">
-        <div class="map-pin"><i class="ti ti-map-pin-filled"></i> Howdy HQ — South Dallas, TX</div>
-      </div>
-    </div>
-    <div class="service-list">
-      <div style="margin-bottom:.5rem;">
-        <div class="sec-eyebrow" style="margin-bottom:.5rem;">Within 30 Miles</div>
-        <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Same-day local courier delivery available to all cities in our coverage zone:</p>
-      </div>
-      <div class="service-item">
-        <i class="ti ti-circle-filled" style="font-size:10px;"></i>
-        <div class="service-item-text">
-          <h4>Dallas — Downtown & All Neighborhoods</h4>
-          <p>Same-day delivery, 30-mile radius, ~1–2 hour ETA from order confirmation</p>
+                <div class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:border-slate-200 hover:shadow-lg transition-all flex flex-col h-full">
+                    <div class="h-56 relative overflow-hidden bg-slate-200">
+                        <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=600&q=80" alt="Commercial property path of egress signs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg text-slate-900 group-hover:text-amber-600 transition-colors">Exit & Emergency Systems</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed flex-grow">NFPA compliant code-approved signs, remote-capable backup power modules, and specialized hazardous location fixtures.</p>
+                        <div class="mt-4 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-slate-700">
+                            <span class="flex items-center gap-1"><i class="fa-regular fa-file-pdf text-rose-600"></i> Specs Available</span>
+                            <span class="text-slate-400 group-hover:text-slate-900 transition-colors">View Category <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="service-item">
-        <i class="ti ti-circle-filled" style="font-size:10px;"></i>
-        <div class="service-item-text">
-          <h4>Fort Worth, Arlington, Grand Prairie</h4>
-          <p>West Metroplex coverage — typically ~2–3 hour delivery window</p>
-        </div>
-      </div>
-      <div class="service-item">
-        <i class="ti ti-circle-filled" style="font-size:10px;"></i>
-        <div class="service-item-text">
-          <h4>Plano, Frisco, McKinney, Garland</h4>
-          <p>North and northeast DFW — within same-day zone</p>
-        </div>
-      </div>
-      <div class="service-item">
-        <i class="ti ti-circle-filled" style="font-size:10px;"></i>
-        <div class="service-item-text">
-          <h4>Irving, Mesquite, Duncanville, Cedar Hill</h4>
-          <p>Surrounding city coverage — 30-mile delivery radius from South Dallas HQ</p>
-        </div>
-      </div>
-      <div class="service-item" style="border-color:rgba(245,166,35,.3);">
-        <i class="ti ti-map" style="color:var(--amber)"></i>
-        <div class="service-item-text">
-          <h4>Outside the zone? We ship via FedEx</h4>
-          <p>Anywhere in Texas or nationwide — tracked FedEx shipping with fast turnaround</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ── PERSONAL / TEAM ── -->
-<section class="team-section" id="about">
-  <div class="team-inner">
-    <div class="team-photo-wrap">
-      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&q=80" alt="The Howdy Lighting team South Dallas" class="team-photo">
-      <div class="team-quote-card">
-        <div class="team-quote-text">"We started Howdy because we were tired of watching good contractors get burned by cheap product and slow suppliers. DFW deserves better."</div>
-        <div class="team-quote-attr">— Founder, Howdy Lighting</div>
-      </div>
-    </div>
-    <div class="team-right">
-      <div class="sec-eyebrow">The Team Behind Howdy</div>
-      <h2>LOCAL PEOPLE.<br><span>REAL EXPERTISE.</span></h2>
-      <p>We're not a national catalog company or an Amazon reseller. We're a South Dallas business built specifically to serve DFW contractors and distributors who need product fast, need it to work, and need someone to pick up the phone when it matters.</p>
-      <div class="personal-points">
-        <div class="personal-point">
-          <div class="pp-icon"><i class="ti ti-map-pin"></i></div>
-          <div class="pp-text">
-            <h4>Based in South Dallas — Not a Drop-Shipper</h4>
-            <p>Real inventory, real warehouse, real people. When you place an order, we're pulling product off the shelf — not forwarding to a 3PL in Nevada.</p>
-          </div>
-        </div>
-        <div class="personal-point">
-          <div class="pp-icon"><i class="ti ti-phone"></i></div>
-          <div class="pp-text">
-            <h4>Call or Text a Real Person</h4>
-            <p>No ticket system, no bots. Call or text us during business hours and an actual team member picks up. We know your name and your job.</p>
-          </div>
-        </div>
-        <div class="personal-point">
-          <div class="pp-icon"><i class="ti ti-tool"></i></div>
-          <div class="pp-text">
-            <h4>We Know Lighting — Not Just SKUs</h4>
-            <p>Our team has hands-on lighting and construction experience. We'll tell you if you're overbuying, underbuying, or selecting the wrong fixture for the application.</p>
-          </div>
-        </div>
-      </div>
-      <div style="display:flex;gap:12px;align-items:center;">
-        <button class="btn-primary">Meet the Team</button>
-        <button class="btn-ghost"><i class="ti ti-walk"></i> &nbsp;Book a Job Walk</button>
-      </div>
-    </div>
-  </div>
-</section>
+    <section id="portal" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(217,119,6,0.12),transparent_45%)]"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-5 bg-white text-slate-900 p-6 rounded-2xl shadow-2xl relative max-w-md mx-auto lg:mx-0">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-100 px-2 py-1 rounded-sm text-slate-600">SKU: HW-WP-080W</span>
+                    <span class="text-xs font-semibold text-emerald-600 flex items-center gap-1">
+                        <i class="fa-solid fa-circle text-[8px]"></i> 1,420 Units in Warehouse
+                    </span>
+                </div>
+                <div class="py-6 space-y-1 relative">
+                    <div class="filter blur-md select-none">
+                        <span class="text-xs font-bold text-slate-400 block">Contractor Wholesale Price</span>
+                        <span class="text-3xl font-black text-slate-900 tracking-tight">$184.50</span>
+                    </div>
+                    <div class="absolute inset-0 bg-white/70 backdrop-blur-xs flex flex-col items-center justify-center text-center p-4">
+                        <div class="bg-amber-500 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md mb-2">
+                            <i class="fa-solid fa-lock text-sm"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900">Trade Pricing Gated Gateway</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Approved electrical professionals only</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100 text-center">
+                    <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200/60">
+                        <span class="block text-xs font-bold text-slate-900">Contractor Tier</span>
+                        <span class="text-amber-600 text-xs font-extrabold mt-0.5">20% Off MSRP</span>
+                    </div>
+                    <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200/60">
+                        <span class="block text-xs font-bold text-slate-900">Distributor Tier</span>
+                        <span class="text-amber-600 text-xs font-extrabold mt-0.5">40% Off MSRP</span>
+                    </div>
+                </div>
+            </div>
 
-<!-- ── CTA BAND ── -->
-<section class="cta-band">
-  <div class="cta-bg"></div>
-  <div class="cta-overlay"></div>
-  <div class="cta-content">
-    <div>
-      <h2>READY FOR YOUR<br>NEXT JOB?</h2>
-      <p>Call, text, email, or request a quote — we respond fast. Same-day delivery available within 30 miles of Downtown Dallas.</p>
-    </div>
-    <div class="cta-buttons">
-      <button class="btn-dark-lg"><i class="ti ti-file-description"></i> Request a Quote</button>
-      <button class="btn-dark-lg"><i class="ti ti-phone"></i> (214) 555-0100</button>
-      <button class="btn-border-dark"><i class="ti ti-message"></i> Text Us Now</button>
-    </div>
-  </div>
-</section>
+            <div class="lg:col-span-7 space-y-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-500 block">Wholesale Multi-Tier Access</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Protecting Trade Margins. Verified B2B Accounts Only.</h2>
+                <p class="text-slate-400 text-base leading-relaxed">
+                    To maintain market pricing structural integrity for our professional networks, consumer homeowners and casual guests cannot view direct trade costs. Register your business below to gain priority tier clearance.
+                </p>
+                <div class="bg-slate-800/60 border border-slate-700/50 p-6 rounded-xl space-y-3 max-w-xl">
+                    <h4 class="font-bold text-sm text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-list"></i> Manual Approval Account Checklist:
+                    </h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        To activate your profile, you will need to submit your corporate legal name, registered operating address, verifiable resale or sales tax ID certificates, and active industry landing pages.
+                    </p>
+                </div>
+                <div class="pt-2">
+                    <a href="#register-form" class="inline-flex bg-amber-600 hover:bg-amber-700 text-white font-bold px-8 py-4 rounded-md transition-all items-center gap-2 shadow-lg shadow-amber-600/10">
+                        Launch Account Verification Form <i class="fa-solid fa-id-card text-sm text-amber-200"></i>
+                    </a>
+                </div>
+            </div>
 
-<!-- ── QUICK QUOTE FORM ── -->
-<section class="quote-strip" id="contact">
-  <div class="quote-strip-inner">
-    <div class="quote-strip-left">
-      <h3>GET A QUOTE<br>IN MINUTES</h3>
-      <p style="font-size:13px; color:var(--text-muted);">Tell us what you need and we'll respond same day with product specs and pricing.</p>
-    </div>
-    <div>
-      <div class="quote-form">
-        <input type="text" placeholder="Your Name" class="form-input">
-        <input type="tel" placeholder="Phone Number" class="form-input">
-        <input type="text" placeholder="What products do you need?" class="form-input">
-        <button class="btn-primary" style="white-space:nowrap; padding:12px 22px;">Send →</button>
-      </div>
-      <div style="font-size:11px; color:#3A4555; margin-top:8px;">By submitting you agree to be contacted about your quote. We don't spam.</div>
-    </div>
-  </div>
-</section>
+        </div>
+    </section>
 
-<!-- ── FOOTER ── -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <h2>HOWDY LIGHTING</h2>
-      <p>South Dallas' commercial and residential LED supplier — local stock, fast delivery, real people. Serving the entire DFW Metroplex since day one.</p>
-      <div class="footer-contact-row">
-        <a href="tel:+12145550100"><i class="ti ti-phone"></i> (214) 555-0100 — Call or Text</a>
-        <a href="mailto:hello@howdylighting.com"><i class="ti ti-mail"></i> hello@howdylighting.com</a>
-        <a href="#"><i class="ti ti-map-pin"></i> South Dallas, TX — Mon–Fri 8am–6pm</a>
-      </div>
-    </div>
-    <div class="footer-col">
-      <h4>Products</h4>
-      <ul>
-        <li><a href="#">Parking Lot Lights</a></li>
-        <li><a href="#">High Bays</a></li>
-        <li><a href="#">Wall Packs</a></li>
-        <li><a href="#">Flat Panels</a></li>
-        <li><a href="#">Downlights</a></li>
-        <li><a href="#">Exit & Emergency</a></li>
-        <li><a href="#">Hazardous Location</a></li>
-        <li><a href="#">Poles & Tenons</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Services</h4>
-      <ul>
-        <li><a href="#">Local Courier Delivery</a></li>
-        <li><a href="#">FedEx Shipping</a></li>
-        <li><a href="#">Warehouse Pickup</a></li>
-        <li><a href="#">Job Walk Service</a></li>
-        <li><a href="#">Lighting Layout Help</a></li>
-        <li><a href="#">Find a Contractor</a></li>
-        <li><a href="#">Spec Sheet Downloads</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Account</h4>
-      <ul>
-        <li><a href="#">Contractor Registration</a></li>
-        <li><a href="#">Distributor Registration</a></li>
-        <li><a href="#">Sign In</a></li>
-        <li><a href="#">Request a Quote</a></li>
-        <li><a href="#">Contact Us</a></li>
-        <li><a href="#">About Howdy</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="footer-copy">© 2025 Howdy Lighting. All rights reserved. South Dallas, TX.</div>
-    <div class="footer-badges">
-      <div class="footer-badge">DLC Listed</div>
-      <div class="footer-badge">UL Certified</div>
-      <div class="footer-badge">5-Year Warranty</div>
-      <div class="footer-badge">Texas Business</div>
-    </div>
-  </div>
-</footer>
+    <section id="services" class="py-20 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-600 block">The Texas Standard</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-4xl">Local Experts With Boots on the Ground</h2>
+                <p class="text-slate-500 text-sm leading-relaxed">
+                    We transcend standard uninspired web portals. Howdy Lighting provides specialized support services designed specifically around regional DFW trade logistics.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-8 flex flex-col sm:flex-row gap-6 items-start hover:shadow-md transition-all">
+                    <div class="bg-slate-900 text-amber-500 p-4 rounded-xl flex-shrink-0">
+                        <i class="fa-solid fa-helmet-safety text-2xl"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-extrabold text-lg text-slate-900">On-Site Contractor Job Walks</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Managing large retail retrofits or acres of development space? Our engineers will join you on-site across DFW to confirm layout clearances, layout options, and fixture optimization criteria.
+                        </p>
+                        <a href="#quote" class="inline-block text-xs font-bold text-amber-700 hover:text-amber-800 hover:underline pt-2">Schedule An Expert Layout &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-8 flex flex-col sm:flex-row gap-6 items-start hover:shadow-md transition-all">
+                    <div class="bg-slate-900 text-amber-500 p-4 rounded-xl flex-shrink-0">
+                        <i class="fa-solid fa-flatbed text-2xl"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-extrabold text-lg text-slate-900">Custom Flatbed Pole Delivery</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Heavy steel pole structures are challenging logistics bottlenecks. We bypass common commercial freight risks by deploying our own heavy flatbed vehicle infrastructure directly to crane teams.
+                        </p>
+                        <a href="#delivery" class="inline-block text-xs font-bold text-amber-700 hover:text-amber-800 hover:underline pt-2">View Logistics Layout Matrix &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register-form" class="py-20 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
+                <div class="text-center space-y-2">
+                    <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Trade Portal Registration Form</h2>
+                    <p class="text-xs text-slate-500 max-w-md mx-auto">Complete the form below. Our internal accounts compliance office reviews entries manually within 2 business hours.</p>
+                </div>
+                
+                <form class="grid sm:grid-cols-2 gap-5 pt-4" onsubmit="event.preventDefault();">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">Company Legal Name *</label>
+                        <input type="text" placeholder="e.g., Lone Star Electrical LLC" class="w-full bg-slate-50 border border-slate-200 rounded-md py-2.5 px-3.5 text-xs focus:bg-white focus:border-slate-400 focus:outline-hidden transition-all">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">Resale / Tax ID Number *</label>
+                        <input type="text" placeholder="e.g., TX-123456789" class="w-full bg-slate-50 border border-slate-200 rounded-md py-2.5 px-3.5 text-xs focus:bg-white focus:border-slate-400 focus:outline-hidden transition-all">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">Contact Person Name *</label>
+                        <input type="text" placeholder="e.g., Marcus Vance" class="w-full bg-slate-50 border border-slate-200 rounded-md py-2.5 px-3.5 text-xs focus:bg-white focus:border-slate-400 focus:outline-hidden transition-all">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">Primary Contact Phone *</label>
+                        <input type="tel" placeholder="e.g., (214) 555-0143" class="w-full bg-slate-50 border border-slate-200 rounded-md py-2.5 px-3.5 text-xs focus:bg-white focus:border-slate-400 focus:outline-hidden transition-all">
+                    </div>
+                    <div class="sm:col-span-2 space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">Corporate Warehouse / Office Address *</label>
+                        <input type="text" placeholder="Street Address, City, State, ZIP Code" class="w-full bg-slate-50 border border-slate-200 rounded-md py-2.5 px-3.5 text-xs focus:bg-white focus:border-slate-400 focus:outline-hidden transition-all">
+                    </div>
+                    <div class="sm:col-span-2 space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">Corporate Website or Portfolio URL Link</label>
+                        <input type="url" placeholder="e.g., www.lonestarelectrical.com" class="w-full bg-slate-50 border border-slate-200 rounded-md py-2.5 px-3.5 text-xs focus:bg-white focus:border-slate-400 focus:outline-hidden transition-all">
+                    </div>
+                    
+                    <div class="sm:col-span-2 pt-4">
+                        <button class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider py-4 rounded-md transition-all shadow-xs">
+                            Submit Secure Application Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer id="quote" class="bg-slate-900 text-slate-400 pt-20 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 space-y-16">
+            
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-8 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
+                <div class="space-y-2 max-w-md text-center lg:text-left">
+                    <h3 class="text-xl font-bold text-white tracking-tight">Have An Active Project Bid Sheet?</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Drop your architectural layouts, blueprint PDF plans, or engineering material lists directly into our local bidding office workflow.</p>
+                </div>
+                <div class="w-full lg:w-auto flex-shrink-0">
+                    <div class="border-2 border-dashed border-slate-700 hover:border-amber-500 bg-slate-900/50 rounded-xl p-6 text-center cursor-pointer transition-colors max-w-md mx-auto">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-amber-500 mb-2 block"></i>
+                        <span class="block text-xs font-bold text-white">Drag & Drop Submittal Files Here</span>
+                        <span class="text-[10px] text-slate-500 mt-1 block">Supports PDF, CAD, XLSX schedules up to 50MB</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 text-xs border-t border-slate-800/60 pt-12">
+                <div class="col-span-2 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-white text-slate-950 px-2.5 py-1.5 rounded-md font-black tracking-wider text-sm">HOWDY</div>
+                        <span class="font-bold text-white tracking-tight">LIGHTING</span>
+                    </div>
+                    <p class="text-slate-500 leading-relaxed max-w-sm">
+                        B2B commercial lighting manufacturers and layout suppliers to electrical wholesale distribution partners, contractors, and builders across Texas.
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-bold uppercase tracking-wider text-white text-[11px]">Core Catalog</h4>
+                    <ul class="space-y-2 text-slate-500">
+                        <li><a href="#" class="hover:text-white transition-colors">Area Parking Lights</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Warehouse High Bays</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Office Flat Panels</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Steel Light Poles</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-bold uppercase tracking-wider text-white text-[11px]">Trade Support</h4>
+                    <ul class="space-y-2 text-slate-500">
+                        <li><a href="#" class="hover:text-white transition-colors">Contractor Login</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Photometric Layouts</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pole Logistics Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">5-Year Structural Warranty</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-bold uppercase tracking-wider text-white text-[11px]">Warehouse Dispatch</h4>
+                    <p class="text-slate-500 leading-relaxed">
+                        South Dallas Facility Locations<br>
+                        Mon – Fri: 7:00 AM – 5:00 PM<br>
+                        <span class="text-slate-400">Dispatch Support Line:</span><br>
+                        (214) 555-0190
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800/60 pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-600 gap-4">
+                <span>&copy; 2026 Howdy Lighting LLC. All rights reserved. Built on Hostinger Infrastructure.</span>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-slate-400">Terms of Trade Sale</a>
+                    <a href="#" class="hover:text-slate-400">Privacy Infrastructure</a>
+                    <a href="#" class="hover:text-slate-400">Submittal Disclaimer</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
 
 </body>
 </html>
-
